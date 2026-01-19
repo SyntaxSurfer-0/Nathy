@@ -1,0 +1,31 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { 
+    font-family: 'Arial', sans-serif; 
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fad0c4 100%); 
+    min-height: 100vh; 
+    overflow-x: hidden; 
+    color: #333;
+}
+.background-hearts { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+.container { max-width: 1000px; margin: 0 auto; padding: 20px; text-align: center; }
+header h1 { font-size: 3em; color: #d63384; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); animation: glow 2s ease-in-out infinite alternate; }
+@keyframes glow { from { text-shadow: 2px 2px 4px rgba(0,0,0,0.3); } to { text-shadow: 0 0 20px #ff69b4; } }
+header p { font-size: 1.2em; margin-bottom: 40px; }
+.gallery { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin: 60px 0; }
+.gallery-item { flex: 1 1 300px; max-width: 350px; position: relative; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.3); transition: transform 0.5s; cursor: pointer; }
+.gallery-item:hover { transform: scale(1.05); }
+.gallery-item img { width: 100%; height: 350px; object-fit: cover; }
+.overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.8)); color: white; padding: 20px; transform: translateY(100%); transition: transform 0.3s; }
+.gallery-item:hover .overlay { transform: translateY(0); }
+.note { background: rgba(255,255,255,0.95); border-radius: 20px; padding: 40px; margin: 40px 0; box-shadow: 0 15px 40px rgba(0,0,0,0.2); backdrop-filter: blur(10px); max-width: 600px; margin-left: auto; margin-right: auto; }
+.note h2 { color: #d63384; margin-bottom: 20px; font-size: 2em; }
+.note-content p { font-size: 1.3em; line-height: 1.6; margin: 15px 0; }
+.signature { font-size: 1.5em; margin-top: 30px; color: #d63384; }
+#surpriseBtn { background: linear-gradient(45deg, #ff6b9d, #c44569); color: white; border: none; padding: 15px 30px; font-size: 1.2em; border-radius: 50px; cursor: pointer; transition: all 0.3s; box-shadow: 0 5px 15px rgba(0,0,0,0.2); margin: 40px 0; }
+#surpriseBtn:hover { transform: scale(1.1); }
+.surprise { display: none; }
+.hidden { display: none !important; }
+#confettiCanvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 10; pointer-events: none; }
+.tiny-heart { position: absolute; opacity: 0; background: #ff69b4; width: 10px; height: 10px; border-radius: 50% 0; transform: rotate(-45deg); animation: floatHeart 4s infinite linear; box-shadow: 0 0 10px #ff1493; }
+@keyframes floatHeart { 0% { opacity: 1; transform: translateY(0) rotate(45deg); } 100% { opacity: 0; transform: translateY(-100vh) rotate(45deg); } }
+@media (max-width: 768px) { header h1 { font-size: 2em; } .gallery { flex-direction: column; align-items: center; } }
